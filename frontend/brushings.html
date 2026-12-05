@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>缫丝茧检台 · 索绪台</title>
+  <link rel="stylesheet" href="/static/css/silkreel.css" />
+</head>
+<body>
+<aside class="side"><span class="brand">缫丝茧检台</span><a href="/cocoons.html">鲜茧点收</a><a href="/cooks.html">煮茧锅次</a><a href="/brushings.html" class="active">索绪台</a><a href="/deniers.html">纤度检定</a><a href="/drops.html">切断落绪</a><a href="/splices.html">捻接台</a><a href="/reels.html">小籰成绞</a><a href="/tags.html">公检标签</a><button type="button" id="btn-logout">退出登录</button></aside>
+  <div class="page-main">
+
+    <header>
+      <h1>索绪台</h1>
+      <p class="muted">鲜茧点收 → 煮茧锅次 → 索绪台 → 纤度检定 → 切断落绪 → 捻接台 → 小籰成绞 → 公检标签</p>
+      <p id="session-banner" class="muted">加载会话…</p>
+    </header>
+    <div id="flash-bar" class="flash hidden"></div>
+    <section class="card">
+      <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <div id="data-table"></div>
+    </section>
+    <section class="card">
+      <h2>本工序写入</h2>
+      <form id="action-form" class="grid-form" data-write-only>
+        <label>brush_no<input name="brush_no" type="text" required /></label>
+        <label>cook_no<input name="cook_no" type="text" required /></label>
+        <label>ends_n<input name="ends_n" type="number" required /></label>
+        <label>status<input name="status" type="text" required /></label>
+        <label>note<input name="note" type="text" /></label>
+        <button type="submit" data-write-only>提交写入</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>工序汇总</h2>
+      <pre id="summary-box" class="mono"></pre>
+    </section>
+    <section class="card">
+      <h2>联读</h2>
+      <div class="row">
+        <label>引用键<input id="cross-ref" placeholder="批号/引用" /></label>
+        <button type="button" id="btn-cross">联读</button>
+      </div>
+      <pre id="cross-out" class="mono"></pre>
+      <div id="readiness-box" class="muted" style="margin-top:10px"></div>
+    </section>
+    <section class="card">
+      <h2>阻断队列（只读）</h2>
+      <div id="triage-hint" class="muted">加载中…</div>
+    </section>
+  </div>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/pages/brushings.js"></script>
+</body>
+</html>

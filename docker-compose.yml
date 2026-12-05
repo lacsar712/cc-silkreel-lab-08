@@ -1,0 +1,22 @@
+name: cc-silkreel-lab-silkreel-08
+services:
+  silkreel:
+    build: ./backend
+    container_name: cc-silkreel-lab-silkreel-08
+    ports: ["14007:14000"]
+    volumes:
+      - silkreel_sqlite:/data
+      - ./frontend:/app/frontend:ro
+    environment:
+      SILKREEL_DATA: /data
+      SILKREEL_PORT: "14000"
+      PYTHONPATH: /app/backend
+      LAB_FRONTEND: /app/frontend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:14000/login', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+volumes:
+  silkreel_sqlite:
